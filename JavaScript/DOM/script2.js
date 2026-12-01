@@ -213,9 +213,9 @@
 
 // EVENT PROPAGATION
 
-let parent = document.getElementById("parent");
-let child = document.getElementById("child");
-let grandChild = document.getElementById("grandchild");
+// let parent = document.getElementById("parent");
+// let child = document.getElementById("child");
+// let grandChild = document.getElementById("grandchild");
 
 // parent.addEventListener("click", () => {
 //     console.log("Parent clicked");
@@ -252,17 +252,113 @@ let grandChild = document.getElementById("grandchild");
 
 
 // StopPropagation : it stops the event from traveling back to top
- parent.addEventListener("click", () => {
-    console.log("Parent clicked");
-}, false)
+//  parent.addEventListener("click", () => {
+//     console.log("Parent clicked");
+// }, false)
 
 
-child.addEventListener("click", () => {
-    event.stopPropagation()
-    console.log("Child clicked");
-}, false)
+// child.addEventListener("click", () => {
+//     event.stopPropagation()
+//     console.log("Child clicked");
+// }, false)
 
-grandChild.addEventListener("click", () => {
-    event.stopPropagation()
-    console.log("Grand child clicked");
+// grandChild.addEventListener("click", () => {
+//     event.stopPropagation()
+//     console.log("Grand child clicked");
+// })
+
+
+
+
+
+// DOM TRAVERSING
+// let parent=document.getElementById("parent");
+// console.log(parent);
+// console.log(parent.children);
+// console.log(parent.children[1]);
+// console.log(parent.firstElementChild);
+// console.log(parent.lastElementChild);
+
+
+// let p=document.getElementById("p")
+// //console.log(p);
+// //console.log(p.parentElement);
+// console.log(p.previousElementSibling);
+// console.log(p.nextElementSibling);
+
+
+
+
+
+
+
+// // without EVENT DELEGATION
+// let btn1 = document.getElementById("btn1");
+// let btn2 = document.getElementById("btn2");
+// let btn3 = document.getElementById("btn3");
+
+
+// btn1.addEventListener("click", (event) => {
+//     // console.log(event.target);   //button
+//     let parent = event.target.parentElement;
+//     // console.log(parent);   //div
+
+//     let h2 = parent.querySelector("h2");
+//     console.log(h2);
+//     console.log(h2.innerText);
+//     alert(`Add to cart: ${h2.innerText}`);
+// })
+
+
+// btn2.addEventListener("click", (event) => {
+//     // console.log(event.target);   //button
+//     let parent = event.target.parentElement;
+//     // console.log(parent);   //div
+
+//     let h2 = parent.querySelector("h2");
+//     console.log(h2);
+//     console.log(h2.innerText);
+//     alert(`Add to cart: ${h2.innerText}`);
+// })
+
+// btn3.addEventListener("click", (event) => {
+//     // console.log(event.target);   //button
+//     let parent = event.target.parentElement;
+//     // console.log(parent);   //div
+
+//     let h2 = parent.querySelector("h2");
+//     console.log(h2);
+//     console.log(h2.innerText);
+//     alert(`Add to cart: ${h2.innerText}`);
+// })
+
+
+
+
+let cart=document.getElementById("cart")
+let count=0
+let parent=document.getElementById("products")
+console.log(parent);  //div(main container)
+
+parent.addEventListener("click",(event)=>{
+    // console.log(event.target); //entire element
+    // console.log(event.target.tagName);
+    if(event.target.tagName==BUTTON)
+    {
+        count++;
+        cart.innerHTML=count;
+        let parent=event.target.parentElement
+        console.log(parent);
+        let h2=parent.querySelector("h2")
+        alert(`Add to cart: ${h2.innerText}`)
+        
+    }
+
+    
+    
 })
+
+
+
+
+
